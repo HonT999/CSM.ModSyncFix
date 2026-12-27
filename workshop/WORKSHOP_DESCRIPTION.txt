@@ -1,0 +1,41 @@
+[h1]CSM.ModSyncFix — Real-Time Sync Fixes for 81 Tiles 2 & Network Anarchy[/h1]
+
+[b]Stop typing /sync every minute in Cities: Skylines Multiplayer![/b]
+
+[b]CSM.ModSyncFix[/b] is a lightweight Harmony patch that fixes real-time synchronization for [b]81 Tiles 2[/b] and [b]Network Anarchy[/b] in [b]Cities: Skylines Multiplayer (CSM)[/b], and adds a safety guard against common UI [i]System.StackOverflowException[/i] crashes.
+
+[h2]What It Fixes[/h2]
+[list]
+[*][b]81 Tiles 2 — Real-Time Area Unlock Sync (No /sync):[/b] Fixes CSM's hardcoded 5x5 area grid index ([i]z * 5 + x[/i]) to properly use [i]z * 9 + x[/i] when 81 Tiles 2 is active, so unlocking tiles syncs instantly between host and clients.
+[*][b]Network Anarchy — Real-Time Build State Sync (No /sync):[/b] Broadcasts your active Network Anarchy settings (Anarchy, Bending, Node Snapping, Collision, Straight Slope, Mode, Elevation, Max Segment Length) when they change and temporarily applies the sender's state while replaying remote road/node commands — restoring your own state safely right after.
+[*][b]UI StackOverflowException Crash Guard:[/b] Detects and safely breaks circular [i]UIComponent.m_Parent[/i] links that cause repeated [i]System.StackOverflowException[/i] popups and crashes during modded multiplayer sessions.
+[/list]
+
+[h2]Required Dependencies[/h2]
+[list]
+[*][b]Harmony 2.2.2-0[/b] (Steam Workshop ID: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2040656402]2040656402[/url])
+[*][b]Cities: Skylines Multiplayer (CSM)[/b] (Steam Workshop ID: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1558438291]1558438291[/url]) — [b]built & tested against CSM v2603.307[/b]
+[*][b]IMPORTANT:[/b] [b]ALL players (Host + Clients)[/b] must have [b]CSM.ModSyncFix[/b] installed and enabled with the same mod version.
+[/list]
+
+[h2]Recommended Full Multiplayer Sync Stack (External Projects — Not Bundled)[/h2]
+If you want TM:PE and Move It! synced alongside this mod, use matching versions directly from their official GitHub releases (credit to their authors):
+[list]
+[*][b]CSM v2603.307:[/b] [url=https://github.com/CitiesSkylinesMultiplayer/CSM/releases]GitHub Releases[/url] (note: [i]CSM.TmpeSync[/i] and [i]CSM.MoveItSync[/i] require matching CSM v2603.307!)
+[*][b]CSM.TmpeSync (TM:PE sync):[/b] Search [i]CSM.TmpeSync[/i] on GitHub for the matching v2603.307 release
+[*][b]CSM.MoveItSync (Move It! sync):[/b] Search [i]CSM.MoveItSync[/i] on GitHub
+[*][b]Tip:[/b] Always use [b]Exit to Desktop[/b] before rejoining a multiplayer session — reconnecting from the Main Menu in modded CS1 can cause blue-screen/missing-UI bugs.
+[*][b]Tip:[/b] Disable [b]Auto-Save[/b] in multiplayer and let the host save manually to prevent crashes during sync.
+[/list]
+
+[h2]Safety & Compatibility[/h2]
+[list]
+[*][b]Save-Safe:[/b] Does not modify vanilla game files or save formats.
+[*][b]No Telemetry / No Network Access Outside CSM:[/b] Only sends standard CSM commands inside your active multiplayer session.
+[*][b]Easy Uninstall:[/b] Simply unsubscribe or disable in Content Manager.
+[/list]
+
+[h2]License[/h2]
+Open-source under the [b]MIT License[/b]. Uses [i]CitiesHarmony.API[/i] (MIT) and requires [i]Harmony[/i] (MIT) and [i]CSM[/i] (MIT).
+
+[i]Cities: Skylines[/i] is a trademark of Paradox Interactive AB / Colossal Order Ltd.

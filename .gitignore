@@ -1,0 +1,11 @@
+# Build outputs
+build/
+*.dll
+*.pdb
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+*.user
+*.suo
